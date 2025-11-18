@@ -1,3 +1,13 @@
 :host {
   display: block;
 }
+
+/* Drag and drop styling */
+.cdk-drag-placeholder {
+  opacity: 0.6;
+  transform: scale(0.98);
+}
+
+.cdk-drag-animating {
+  transition: transform 200ms ease;
+}

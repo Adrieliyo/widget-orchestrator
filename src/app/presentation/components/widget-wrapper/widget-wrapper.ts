@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,36 +8,62 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { WidgetHost } from '../../directives/widget-host';
-import { DashboardService } from '../../services/dashboard';
 import { ActiveWidget } from '../../interfaces/widget-interfaces';
+import { DashboardService } from '../../services/dashboard';
 
 @Component({
   selector: 'app-widget-wrapper',
   imports: [CommonModule, WidgetHost],
   template: `
-    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col h-full">
-      <div class="flex justify-between items-center p-3 bg-gray-50 border-b border-gray-200">
-        <h3 class="font-semibold text-gray-800">{{ title }}</h3>
-        <button
-          (click)="onRemove()"
-          class="text-gray-400 hover:text-red-500 transition-colors rounded-full p-1 focus:outline-none focus:ring-2 focus:ring-red-300"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-5 h-5"
+    <div
+      class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full hover:shadow-md transition-shadow duration-200 min-h-[280px]"
+    >
+      <!-- Header -->
+      <div class="flex justify-between items-center p-4 bg-gray-50 border-b border-gray-200">
+        <h3 class="font-medium text-gray-900 text-base">{{ title }}</h3>
+
+        <!-- Action buttons -->
+        <div class="flex items-center space-x-2">
+          <!-- Drag handle -->
+          <div class="text-gray-400 cursor-move p-1">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-4 h-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"
+              />
+            </svg>
+          </div>
+
+          <!-- Remove button -->
+          <button
+            (click)="onRemove()"
+            class="text-gray-400 hover:text-red-600 transition-colors duration-200 rounded p-1 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-          </svg>
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-4 h-4"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div class="p-4 grow">
+      <!-- Content area -->
+      <div class="p-6 flex-1 flex flex-col justify-center">
         <ng-template appWidgetHost></ng-template>
       </div>
     </div>

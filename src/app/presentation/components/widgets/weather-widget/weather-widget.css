@@ -1,3 +1,12 @@
 :host {
   display: block;
 }
+
+/* Simple weather styling */
+.weather-icon {
+  transition: transform 0.2s ease;
+}
+
+.weather-icon:hover {
+  transform: scale(1.05);
+}
